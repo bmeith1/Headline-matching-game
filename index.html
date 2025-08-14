@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Headline Matching Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+    .container {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .column {
+        width: 45%;
+        min-width: 300px;
+    }
+    .card, .headline {
+        background: white;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+    }
+    .card:hover, .headline:hover {
+        background: #f0f8ff;
+        transform: scale(1.02);
+    }
+    .matched {
+        background: #d4edda !important;
+        cursor: default;
+    }
+    .wrong {
+        background: #f8d7da !important;
+    }
+</style>
+</head>
+<body>
+
+<h1>Match the Headline to the Story</h1>
+<p style="text-align:center;">Click a story, then click the matching headline.</p>
+
+<div class="container">
+    <div class="column" id="stories">
+        <div class="card" data-id="1">
+            After weeks of speculation, the formal announcement of King Edward VIII’s abdication
+            came as no surprise. After being king for just eleven months he will leave England for France
+            where he will settle with his new wife, Mrs. Simpson. The King’s abdication came as a relief
+            to the government who could not accept the idea that a king marry a divorcee since this was
+            contrary to the position of the Church of England.
+        </div>
+        <div class="card" data-id="2">
+            One of the most beautiful and regal stars, Grace Kelly, left the world of Hollywood to
+            become a real-life princess. In a special televised interview from Monaco, Kelly announced
+            that she would retire from acting and marry her prince, Prince Rainer III of Monaco. Kelly’s
+            announcement of marriage brought mixed reactions from movie fans around the world.
+            However, for many her decision to marry was a perfect ending to a Hollywood fairy tale.
+        </div>
+        <div class="card" data-id="3">
+            Charlie Chaplin was seen relaxing near his studio this week, as he took time out to go
+            fishing. Chaplin, known as an outstanding director of numerous silent movies, loves working
+            independently. His colleagues note that he often changes a film completely while it is being
+            produced. If he doesn’t feel like working, he will just leave and take a few days away from the
+            pressure and go fishing. No doubt when Chaplin returns to work he will continue to excel in
+            his special talents of improvisation and photography.
+        </div>
+    </div>
+
+    <div class="column" id="headlines">
+        <div class="headline" data-id="3">Director 'Gone Fishing'</div>
+        <div class="headline" data-id="1">King Steps Down</div>
+        <div class="headline" data-id="2">Actress Leaves Hollywood to Marry Prince</div>
+    </div>
+</div>
+
+<script>
+let selectedStory = null;
+
+document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+        if (card.classList.contains('matched')) return;
+        document.querySelectorAll('.card').forEach(c => c.style.border = '');
+        card.style.border = '3px solid #007BFF';
+        selectedStory = card;
+    });
+});
+
+document.querySelectorAll('.headline').forEach(headline => {
+    headline.addEventListener('click', () => {
+        if (!selectedStory || headline.classList.contains('matched')) return;
+
+        if (headline.dataset.id === selectedStory.dataset.id) {
+            // Correct match
+            headline.classList.add('matched');
+            selectedStory.classList.add('matched');
+            headline.style.border = '3px solid #28a745';
+            selectedStory.style.border = '3px solid #28a745';
+        } else {
+            // Wrong match
+            headline.classList.add('wrong');
+            selectedStory.classList.add('wrong');
+            setTimeout(() => {
+                headline.classList.remove('wrong');
+                selectedStory.classList.remove('wrong');
+                selectedStory.style.border = '';
+            }, 800);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
